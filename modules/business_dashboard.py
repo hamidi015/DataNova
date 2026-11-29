@@ -1,5 +1,5 @@
 import streamlit as st
-
+import plotly.express as px
 
 def show_business_dashboard(df):
 
@@ -253,3 +253,25 @@ def show_business_dashboard(df):
         st.info(
             "Product ranking is not available for this dataset."
         )
+    
+    st.subheader("Top 3 Business Insights")
+
+    st.write(
+        f"1. {best_product} is the best performing product."
+    )
+
+    st.write(
+        f"2. Total revenue generated: {revenue}"
+    )
+
+    missing_values = df.isnull().sum().sum()
+
+    st.write(
+        f"3. Dataset contains {missing_values} missing values."
+    )
+
+    st.subheader("Dataset Share")
+
+    st.info(
+        "Dataset Share section will be moved later."
+    )

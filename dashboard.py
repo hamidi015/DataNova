@@ -722,22 +722,6 @@ if page == "📊 Dashboard":
 
 if page == "📊 Dashboard":
 
-    st.subheader("Top 3 Business Insights")
-
-    st.write(
-        f"1. {best_product} is the best performing product."
-    )
-
-    st.write(
-        f"2. The selected product generated {selected_revenue} revenue."
-    )
-
-    st.write(
-        f"3. Dataset contains {missing_values} missing values."
-    )
-
-if page == "📊 Dashboard":
-
     st.subheader("Dataset Share")
 
     pie_fig = px.pie(
