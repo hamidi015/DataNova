@@ -697,11 +697,6 @@ if page == "📊 Dashboard":
 
 if page == "📊 Dashboard":
 
-    st.subheader("Profit Statistics")
-
-
-if page == "📊 Dashboard":
-
     st.header("🤖 AI & Business Insights")
 
     st.subheader("Business Health Score")

@@ -114,3 +114,25 @@ def show_business_dashboard(df):
         st.info(
             "Revenue statistics are not available for this dataset."
         )
+        
+    st.subheader("Profit Statistics")
+
+    if "Profit" in df.columns:
+
+        st.write(
+            f"Maximum Profit: {df['Profit'].max()}"
+        )
+
+        st.write(
+            f"Minimum Profit: {df['Profit'].min()}"
+        )
+
+        st.write(
+            f"Average Profit: {df['Profit'].mean():.2f}"
+        )
+
+    else:
+
+        st.info(
+            "Profit statistics are not available for this dataset."
+        )
