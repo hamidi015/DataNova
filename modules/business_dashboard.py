@@ -172,3 +172,31 @@ def show_business_dashboard(df):
     st.success(
         f"Business Health Score: {score}/100"
     )
+
+    st.subheader("📋 Executive Summary")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        st.metric(
+            "Revenue",
+            revenue
+        )
+
+    with col2:
+        st.metric(
+            "Profit",
+            profit
+        )
+
+    with col3:
+        st.metric(
+            "Best Product",
+            best_product
+        )
+
+    with col4:
+        st.metric(
+            "Health Score",
+            score
+        )

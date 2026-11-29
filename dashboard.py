@@ -703,48 +703,12 @@ if page == "📊 Dashboard":
 
     st.header("🤖 AI & Business Insights")
 
-    st.subheader("Business Health Score")
-
 score = calculate_health_score(
     missing_values,
     total_profit_value,
     total_revenue,
     profit_margin
 )
-
-if page == "📊 Dashboard":
-
-    st.success(f"Business Health Score: {score}/100")
-
-if page == "📊 Dashboard":
-
-    st.subheader("📋 Executive Summary")
-
-    col1, col2, col3, col4 = st.columns(4)
-
-    with col1:
-        st.metric(
-            "Revenue",
-            total_revenue
-        )
-
-    with col2:
-        st.metric(
-            "Profit",
-            total_profit_value
-        )
-
-    with col3:
-        st.metric(
-            "Best Product",
-            best_product
-        )
-
-    with col4:
-        st.metric(
-            "Health Score",
-            score
-        )
 
 if page == "📊 Dashboard":
 
