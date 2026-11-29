@@ -340,6 +340,8 @@ else:
         "This dataset appears to contain significant categorical information and is suitable for segmentation and visualization."
     )
 
+############################################# I have created Customer_dashboard.py and I already imported it  ######################################
+
 if dataset_type == "Customer Analytics":
 
     st.info("👥 Customer Analytics Module")
