@@ -342,83 +342,84 @@ else:
 
 ############################################# I have created Customer_dashboard.py and I already imported it  ######################################
 
-if dataset_type == "Customer Analytics":
+# if dataset_type == "Customer Analytics":
 
-    st.info("👥 Customer Analytics Module")
+#     st.info("👥 Customer Analytics Module")
 
-    st.write(f"Rows: {df.shape[0]}")
-    st.write(f"Columns: {df.shape[1]}")
+#     st.write(f"Rows: {df.shape[0]}")
+#     st.write(f"Columns: {df.shape[1]}")
 
-    st.subheader("👥 Customer Analytics")
+#     st.subheader("👥 Customer Analytics")
 
-    st.write("Column Names:")
-    st.write(list(df.columns))
+#     st.write("Column Names:")
+#     st.write(list(df.columns))
 
-if "Age" in df.columns:
+# if "Age" in df.columns:
 
-    st.write(
-        f"Average Age: {df['Age'].mean():.1f}"
-    )
+#     st.write(
+#         f"Average Age: {df['Age'].mean():.1f}"
+#     )
 
-    st.write(
-        f"Youngest Age: {df['Age'].min()}"
-    )
+#     st.write(
+#         f"Youngest Age: {df['Age'].min()}"
+#     )
 
-    st.write(
-        f"Oldest Age: {df['Age'].max()}"
-    )
+#     st.write(
+#         f"Oldest Age: {df['Age'].max()}"
+#     )
 
-    average_age = df['Age'].mean()
+#     average_age = df['Age'].mean()
 
-    st.subheader("🤖 AI Customer Insight")
+#     st.subheader("🤖 AI Customer Insight")
 
-    if average_age < 35:
+#     if average_age < 35:
 
-        st.success(
-            "Customer base is relatively young. Focus on digital engagement and mobile-first strategies."
-        )
+#         st.success(
+#             "Customer base is relatively young. Focus on digital engagement and mobile-first strategies."
+#         )
 
-    else:
+#     else:
 
-        st.success(
-            "Customer base is mature. Focus on loyalty programs and personalized services."
-        )
+#         st.success(
+#             "Customer base is mature. Focus on loyalty programs and personalized services."
+#         )
 
 
-    if "Country" in df.columns:
+#     if "Country" in df.columns:
 
-        st.write("Countries:")
+#         st.write("Countries:")
 
-        st.write(
-            df["Country"].unique()
-        )
+#         st.write(
+#             df["Country"].unique()
+#         )
         
-        st.write(
-            f"Countries Count: {df['Country'].nunique()}"
-        )
+#         st.write(
+#             f"Countries Count: {df['Country'].nunique()}"
+#         )
 
-        st.write(
-            f"Countries Count: {df['Country'].nunique()}"
-        )
+#         st.write(
+#             f"Countries Count: {df['Country'].nunique()}"
+#         )
 
-        if len(numeric_columns) > 0 and len(categorical_columns) > 0:
+#         if len(numeric_columns) > 0 and len(categorical_columns) > 0:
 
-            st.subheader("📊 Automatic Visualization")
+#             st.subheader("📊 Automatic Visualization")
 
-            auto_chart = px.bar(
-                df,
-                x=categorical_columns[0],
-                y=numeric_columns[0],
-                title="Automatic Dataset Visualization"
-            )
+#             auto_chart = px.bar(
+#                 df,
+#                 x=categorical_columns[0],
+#                 y=numeric_columns[0],
+#                 title="Automatic Dataset Visualization"
+#             )
 
-            st.plotly_chart(
-                auto_chart,
-                use_container_width=True
-            )
+#             st.plotly_chart(
+#                 auto_chart,
+#                 use_container_width=True
+#             )
 
+###########################################################################
 
-elif dataset_type == "Marketing Analytics":
+if dataset_type == "Marketing Analytics":
 
     st.info("📢 Marketing Analytics Module")
 
