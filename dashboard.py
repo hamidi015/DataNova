@@ -74,6 +74,14 @@ from modules.insight_engine import (
     generate_insights
 )
 
+from modules.business_dashboard import (
+    show_business_dashboard
+)
+
+from modules.customer_dashboard import (
+    show_customer_dashboard
+)
+
 # =====================================
 # SHARED SECTION - ALL PAGES
 # =====================================
@@ -268,6 +276,14 @@ st.subheader("📊 Automatic Insights")
 
 for insight in insights[:5]:
     st.write(insight)
+
+if dataset_type == "Business Analytics":
+
+    show_business_dashboard(df)
+
+elif dataset_type == "Customer Analytics":
+
+    show_customer_dashboard(df)
 
 numeric_columns = list(
     df.select_dtypes(include="number").columns
