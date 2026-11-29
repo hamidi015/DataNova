@@ -82,6 +82,10 @@ from modules.customer_dashboard import (
     show_customer_dashboard
 )
 
+from modules.business_utils import (
+    calculate_health_score
+)
+
 # =====================================
 # SHARED SECTION - ALL PAGES
 # =====================================
@@ -701,19 +705,12 @@ if page == "📊 Dashboard":
 
     st.subheader("Business Health Score")
 
-score = 100
-
-if missing_values > 0:
-    score -= 20
-
-if total_profit_value < 500:
-    score -= 20
-
-if total_revenue < 2000:
-    score -= 20
-
-if profit_margin < 20:
-    score -= 20
+score = calculate_health_score(
+    missing_values,
+    total_profit_value,
+    total_revenue,
+    profit_margin
+)
 
 if page == "📊 Dashboard":
 

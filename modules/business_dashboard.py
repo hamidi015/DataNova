@@ -136,3 +136,39 @@ def show_business_dashboard(df):
         st.info(
             "Profit statistics are not available for this dataset."
         )
+    
+    score = 100
+
+    if "Revenue" in df.columns:
+
+        revenue = df["Revenue"].sum()
+
+    else:
+
+        revenue = 0
+
+    if "Profit" in df.columns:
+
+        profit = df["Profit"].sum()
+
+    else:
+
+        profit = 0
+
+    if revenue >= 2000 and profit >= 500:
+
+        score = 100
+
+    elif revenue >= 1000:
+
+        score = 80
+
+    else:
+
+        score = 60
+
+    st.subheader("Business Health Score")
+
+    st.success(
+        f"Business Health Score: {score}/100"
+    )
