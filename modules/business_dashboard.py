@@ -48,3 +48,47 @@ def show_business_dashboard(df):
         st.success(
             f"🏆 Best Product: {best_product}"
         )
+        
+    st.subheader("Dataset Information")
+
+    st.info(
+        f"Dataset contains {len(df)} records and {df.shape[1]} columns."
+    )
+
+    st.success(
+        f"Total Records: {len(df)} | Total Columns: {df.shape[1]}"
+    )
+
+    st.subheader("Dataset Insights")
+
+    st.write(f"Rows: {df.shape[0]}")
+
+    st.write(f"Columns: {df.shape[1]}")
+
+    st.write(
+        f"Total Cells: {df.shape[0] * df.shape[1]}"
+    )
+
+    st.write("Column Names:")
+
+    st.write(list(df.columns))
+
+    st.subheader("Data Quality Check")
+
+    missing_values = df.isnull().sum().sum()
+
+    st.write(
+        f"Missing Values: {missing_values}"
+    )
+
+    if missing_values == 0:
+
+        st.success(
+            "Data Quality Score: 100%"
+        )
+
+    else:
+
+        st.warning(
+            "Data Quality Score: Needs Review"
+        )

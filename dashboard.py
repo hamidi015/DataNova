@@ -340,84 +340,6 @@ else:
         "This dataset appears to contain significant categorical information and is suitable for segmentation and visualization."
     )
 
-############################################# I have created Customer_dashboard.py and I already imported it  ######################################
-
-# if dataset_type == "Customer Analytics":
-
-#     st.info("👥 Customer Analytics Module")
-
-#     st.write(f"Rows: {df.shape[0]}")
-#     st.write(f"Columns: {df.shape[1]}")
-
-#     st.subheader("👥 Customer Analytics")
-
-#     st.write("Column Names:")
-#     st.write(list(df.columns))
-
-# if "Age" in df.columns:
-
-#     st.write(
-#         f"Average Age: {df['Age'].mean():.1f}"
-#     )
-
-#     st.write(
-#         f"Youngest Age: {df['Age'].min()}"
-#     )
-
-#     st.write(
-#         f"Oldest Age: {df['Age'].max()}"
-#     )
-
-#     average_age = df['Age'].mean()
-
-#     st.subheader("🤖 AI Customer Insight")
-
-#     if average_age < 35:
-
-#         st.success(
-#             "Customer base is relatively young. Focus on digital engagement and mobile-first strategies."
-#         )
-
-#     else:
-
-#         st.success(
-#             "Customer base is mature. Focus on loyalty programs and personalized services."
-#         )
-
-
-#     if "Country" in df.columns:
-
-#         st.write("Countries:")
-
-#         st.write(
-#             df["Country"].unique()
-#         )
-        
-#         st.write(
-#             f"Countries Count: {df['Country'].nunique()}"
-#         )
-
-#         st.write(
-#             f"Countries Count: {df['Country'].nunique()}"
-#         )
-
-#         if len(numeric_columns) > 0 and len(categorical_columns) > 0:
-
-#             st.subheader("📊 Automatic Visualization")
-
-#             auto_chart = px.bar(
-#                 df,
-#                 x=categorical_columns[0],
-#                 y=numeric_columns[0],
-#                 title="Automatic Dataset Visualization"
-#             )
-
-#             st.plotly_chart(
-#                 auto_chart,
-#                 use_container_width=True
-#             )
-
-###########################################################################
 
 if dataset_type == "Marketing Analytics":
 
@@ -772,45 +694,6 @@ if page == "📊 Dashboard":
 
     st.write(summary)
 
-if page == "📊 Dashboard":
-
-    st.subheader("Dataset Information")
-
-    st.info(
-        f"Dataset contains {len(df)} records and {df.shape[1]} columns."
-    )
-
-    st.success(
-        f"Total Records: {len(df)} | Total Columns: {df.shape[1]}"
-    )
-
-
-
-if page == "📊 Dashboard":
-
-    st.subheader("Dataset Insights")
-
-    st.write(f"Rows: {df.shape[0]}")
-
-    st.write(f"Columns: {df.shape[1]}")
-
-    st.write(f"Total Cells: {df.shape[0] * df.shape[1]}")
-
-    st.write("Column Names:")
-
-    st.write(list(df.columns))
-
-if page == "📊 Dashboard":
-
-    st.subheader("Data Quality Check")
-
-
-    st.write(f"Missing Values: {missing_values}")
-
-    if missing_values == 0:
-        st.success("Data Quality Score: 100%")
-    else:
-        st.warning("Data Quality Score: Needs Review")
 
 if page == "📊 Dashboard":
 
