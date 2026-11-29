@@ -697,26 +697,6 @@ if page == "📊 Dashboard":
 
 if page == "📊 Dashboard":
 
-    st.subheader("Revenue Statistics")
-
-    if "Revenue" in df.columns:
-
-        st.write(f"Maximum Revenue: {df['Revenue'].max()}")
-
-        st.write(f"Minimum Revenue: {df['Revenue'].min()}")
-
-        st.write(f"Average Revenue: {df['Revenue'].mean():.2f}")
-
-    else:
-
-        st.info("Revenue statistics are not available for this dataset.")
-
-
-
-
-
-if page == "📊 Dashboard":
-
     st.subheader("Profit Statistics")
 
 
