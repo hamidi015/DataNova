@@ -62,6 +62,18 @@ from modules.recommendation_engine import (
 
 )
 
+from modules.schema_detector import (
+    detect_schema
+)
+
+from modules.data_cleaner import (
+    clean_data
+)
+
+from modules.insight_engine import (
+    generate_insights
+)
+
 # =====================================
 # SHARED SECTION - ALL PAGES
 # =====================================
@@ -161,7 +173,17 @@ else:
         sheet_name=selected_sheet
     )
 
-dataset_type = "Unknown"
+cleaning_results = clean_data(df)
+
+df = cleaning_results["clean_df"]
+
+data_quality_score = cleaning_results["data_quality_score"]
+
+removed_rows = cleaning_results["removed_rows"]
+
+insights = generate_insights(df)
+
+dataset_type = detect_schema(df)
 
 if (
     "Product" in df.columns
@@ -227,6 +249,25 @@ if missing_columns:
 st.success(
     f"✅ {dataset_type} Dataset Detected"
 )
+
+st.subheader("🧠 Universal Data Engine")
+
+st.success(
+    f"Detected Dataset Type: {dataset_type}"
+)
+
+st.info(
+    f"Data Quality Score: {data_quality_score}%"
+)
+
+st.write(
+    f"Rows Removed During Cleaning: {removed_rows}"
+)
+
+st.subheader("📊 Automatic Insights")
+
+for insight in insights[:5]:
+    st.write(insight)
 
 numeric_columns = list(
     df.select_dtypes(include="number").columns
@@ -384,7 +425,10 @@ elif dataset_type == "Marketing Analytics":
 
 
 
-if page == "📊 Dashboard" and "Product" in df.columns:
+if (
+    page == "📊 Dashboard"
+    and dataset_type == "Business Analytics"
+):
 
     product_options = ["All Products"] + list(df["Product"])
 
