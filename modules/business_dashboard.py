@@ -200,3 +200,56 @@ def show_business_dashboard(df):
             "Health Score",
             score
         )
+    
+    st.subheader("Project Status")
+
+    st.success(
+        "✅ DataNova v8.8 Successfully Running"
+    )
+
+    st.subheader("Smart Business Insight")
+
+    if profit > 500:
+
+        st.success(
+            "Business is performing well. Profit is above 500."
+        )
+
+    else:
+
+        st.warning(
+            "Business profit needs improvement."
+        )
+
+    st.subheader("Revenue Rating")
+
+    if revenue >= 2000:
+
+        st.success(
+            "Excellent Revenue Performance"
+        )
+
+    else:
+
+        st.warning(
+            "Revenue Performance Needs Improvement"
+        )
+
+    st.subheader("Product Ranking")
+
+    if "Revenue" in df.columns and "Product" in df.columns:
+
+        ranking = df.sort_values(
+            by="Revenue",
+            ascending=False
+        )
+
+        st.dataframe(
+            ranking[["Product", "Revenue"]]
+        )
+
+    else:
+
+        st.info(
+            "Product ranking is not available for this dataset."
+        )
