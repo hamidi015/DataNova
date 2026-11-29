@@ -722,12 +722,6 @@ else:
 
 if page == "📊 Dashboard":
 
-    st.success(
-        f"🏆 Best Product: {best_product}"
-    )
-
-if page == "📊 Dashboard":
-
     st.subheader("🤖 AI Dataset Analyzer")
 
     if profit_margin >= 20:
