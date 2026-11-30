@@ -253,7 +253,7 @@ def show_business_dashboard(df):
         st.info(
             "Product ranking is not available for this dataset."
         )
-    
+        
     st.subheader("Top 3 Business Insights")
 
     st.write(
@@ -268,10 +268,4 @@ def show_business_dashboard(df):
 
     st.write(
         f"3. Dataset contains {missing_values} missing values."
-    )
-
-    st.subheader("Dataset Share")
-
-    st.info(
-        "Dataset Share section will be moved later."
     )

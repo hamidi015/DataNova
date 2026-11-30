@@ -78,6 +78,10 @@ from modules.business_dashboard import (
     show_business_dashboard
 )
 
+from modules.business_analytics import (
+    show_business_analytics
+)
+
 from modules.customer_dashboard import (
     show_customer_dashboard
 )
@@ -85,6 +89,7 @@ from modules.customer_dashboard import (
 from modules.business_utils import (
     calculate_health_score
 )
+
 
 # =====================================
 # SHARED SECTION - ALL PAGES
@@ -284,6 +289,8 @@ for insight in insights[:5]:
 if dataset_type == "Business Analytics":
 
     show_business_dashboard(df)
+
+    show_business_analytics(df)
 
 elif dataset_type == "Customer Analytics":
 
@@ -718,81 +725,6 @@ if page == "📊 Dashboard":
         st.warning("Business health is good.")
     else:
         st.error("Business health needs improvement.")
-
-
-if page == "📊 Dashboard":
-
-    st.subheader("Dataset Share")
-
-    pie_fig = px.pie(
-        df,
-        values=numeric_columns[0],
-        names=categorical_columns[0],
-        title="Dataset Distribution"
-    )
-
-    st.plotly_chart(pie_fig)
-
-if page == "📊 Dashboard":
-
-    st.subheader("Dataset Trend Insight")
-
-    if "Revenue" in df.columns:
-
-        if df["Revenue"].iloc[0] > df["Revenue"].iloc[-1]:
-
-            st.warning(
-                "Revenue trend is decreasing."
-            )
-
-        else:
-
-            st.success(
-                "Revenue trend is increasing."
-            )
-
-        st.subheader("Revenue Trend Analysis")
-
-        trend_fig = px.line(
-            df,
-            x="Product",
-            y="Revenue",
-            markers=True,
-            title="Revenue Trend"
-        )
-
-        st.plotly_chart(
-            trend_fig,
-            key="revenue_trend_chart"
-        )
-
-    else:
-
-        st.info(
-            "Revenue trend analysis is not available for this dataset."
-        )
-
-
-    st.subheader("Top Product Share")
-
-    if "Revenue" in df.columns and total_revenue > 0:
-
-        top_share = (
-            df["Revenue"].max()
-            / total_revenue
-        ) * 100
-
-        st.write(
-            f"{best_product} contributes {top_share:.2f}% of total revenue."
-        )
-
-    else:
-
-        st.info(
-            "Product share analysis is not available for this dataset."
-        )
-
-
 
 
 if page == "📈 Forecast Center":
