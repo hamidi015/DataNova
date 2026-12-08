@@ -2,12 +2,10 @@ def generate_insights(df):
 
     insights = []
 
-    for column in df.columns:
+    for column in df.select_dtypes(include="number").columns:
 
-        if df[column].dtype != "object":
-
-            insights.append(
-                f"{column}: Average = {round(df[column].mean(), 2)}"
-            )
+        insights.append(
+            f"{column}: Average = {round(df[column].mean(), 2)}"
+        )
 
     return insights
